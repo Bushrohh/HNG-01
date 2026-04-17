@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Profile Card</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+  <link rel="stylesheet" href="styles.css" />
+ 
+</head>
+<body data-testid="page-body">
+  <article data-testid="test-profile-card" aria-label="Profile card">
+    <div class="profile-layout" data-testid="profile-layout">
+      
+      <figure class="profile-image-area" data-testid="profile-image-area">
+        <img
+          src="img/profilepicture.jpeg"
+          alt="Portrait of bushroh"
+          data-testid="test-user-avatar"
+        />
+        <figcaption data-testid="avatar-caption">
+         Pofile Picture
+        </figcaption>
+      </figure>
+
+      <div class="profile-content" data-testid="profile-content">
+        <header class="profile-header" data-testid="profile-header">
+          <h1 data-testid="test-user-name">Sekere Bushroh</h1>
+          <p data-testid="test-user-bio">
+            Hi, I’m Bushroh. I enjoy creating simple web pages, learning design little by little,
+            and building projects that feel useful and easy to understand. I like code that is
+            clean, beginner-friendly, and still looks good on any screen.
+          </p>
+        </header>
+
+        <p
+          class="time-box"
+          data-testid="test-user-time"
+          aria-live="polite"
+        >
+          0
+        </p>
+
+        <nav
+          data-testid="test-user-social-links"
+          aria-label="Social media links"
+        >
+          <ul class="social-list" data-testid="social-list">
+            <li data-testid="social-item-twitter">
+              <a
+                href="https://x.com/bush_rohh?s=21"
+                target="_blank"
+                rel="noopener noreferrer"
+                data-testid="test-user-social-twitter"
+                aria-label="Visit Twitter profile"
+                
+              >
+              <i class="fa-brands fa-x-twitter" aria-hidden="true"></i> Twitter
+              </a>
+            </li>
+            <li data-testid="social-item-github">
+              <a
+                href="https://github.com/Bushrohh"
+                target="_blank"
+                rel="noopener noreferrer"
+                data-testid="test-user-social-github"
+                aria-label="Visit GitHub profile"
+              >
+                <i class="fa-brands fa-github" aria-hidden="true"></i> GitHub
+              </a>
+            </li>
+            <li data-testid="social-item-linkedin">
+              <a
+              
+                href="https://www.linkedin.com/in/sekerebushroh?utm_source=share&utm_campaign=share_via&utm_content=profile&utm_medium=ios_app"
+                target="_blank"
+                rel="noopener noreferrer"
+                data-testid="test-user-social-linkedin"
+                aria-label="Visit LinkedIn profile"
+              >
+                <i class="fa-brands fa-linkedin" aria-hidden="true"></i> LinkedIn
+              </a>
+            </li>
+          </ul>
+        </nav>
+
+        <div class="list-sections" data-testid="list-sections">
+          <section class="list-card" data-testid="hobbies-section" aria-labelledby="hobbies-heading">
+            <h2 id="hobbies-heading" data-testid="hobbies-heading">Hobbies</h2>
+            <ul data-testid="test-user-hobbies">
+              <li data-testid="hobby-item-1">watching Movies</li>
+              <li data-testid="hobby-item-2">Creating Clean UI Designs</li>
+              <li data-testid="hobby-item-3">I looveee Sleeping</li>
+              <li data-testid="hobby-item-4">Listening to calm music</li>
+            </ul>
+          </section>
+
+          <section class="list-card" data-testid="dislikes-section" aria-labelledby="dislikes-heading">
+            <h2 id="dislikes-heading" data-testid="dislikes-heading">Dislikes</h2>
+          <ul data-testid="test-user-dislikes">
+            <li data-testid="dislike-item-1">I really don’t like Wheat</li>
+             <li data-testid="dislike-item-2">Poor time management and delays</li>
+            <li data-testid="dislike-item-3">Unnecessary stress</li>
+             <li data-testid="dislike-item-4">Unclear communication</li>
+         </ul>
+          </section>
+        </div>
+      </div>
+    </div>
+  </article>
+
+  <script>
+    const timeElement = document.querySelector('[data-testid="test-user-time"]');
+
+    function updateTime() {
+      timeElement.textContent = Date.now();
+    }
+
+    updateTime();
+    setInterval(updateTime, 1000);
+  </script>
+</body>
+</html>
